@@ -1,0 +1,15 @@
+<div class="paginator">
+  <span>
+    {%if page.has_previous%}
+    <a href="?page={{page.previous_page_number}}" type="button" class="btn btn-outline-light btn-rounded" style="border-radius: 29px; font-weight: 700; color:black;"><</a>
+    {%endif%}
+  </span>
+  <span class="text-dark fw-bold">
+    page {{page.number}} of {{page.paginator.num_pages}}
+  </span>
+  <span>
+    {%if page.has_next%}
+    <a href="?page={{page.next_page_number}}" type="button" class="btn btn-outline-light btn-rounded" style="border-radius: 29px; font-weight: 700; color:black;">></a>
+    {%endif%}
+  </span>
+</div>

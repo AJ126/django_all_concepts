@@ -1,0 +1,31 @@
+{%extends 'base.html'%}
+{%load static%}
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {%block style%}
+    <link href="{%static 'addData.css'%}" rel="stylesheet">
+    {%endblock%}
+  </head>
+  <body>
+    {%block body%}
+    <div class="aa" style="height: 400px;">
+      <h2>{{title}} record</h2>
+      <form method="post">
+        {{form.as_p}}
+        {%csrf_token%}
+        <ul class="messages">
+          {% for message in messages %}
+            <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+          {% endfor %}
+        </ul>
+        <center>
+          <input type="submit" value="Submit" class="btn btn-outline-success"style="color:white;">
+          <a class="btn btn-outline-dark" href="{%url 'get_data'%}" style="color:white;">Back</a>
+        </center
+      </form>
+    </div>
+    {%endblock%}
+  </body>
+</html>

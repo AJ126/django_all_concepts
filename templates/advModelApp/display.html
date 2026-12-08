@@ -1,0 +1,61 @@
+{%extends 'base.html'%}
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {%block style%}
+    {%endblock%}
+  </head>
+  <body>
+    {%block body%}
+    <center>
+      <h1 class="text-dark fw-bold">Advance model</h1><hr>
+      <a href="{%url 'inheritance_details'%}" class="btn btn-outline-light">Inheritance Details</a>&nbsp;&nbsp;
+      <a href="{%url 'custom_manager'%}" class="btn btn-outline-light">Custome Manager</a>&nbsp;&nbsp;
+      <a href="{%url 'proxy_model_inheritance'%}" class="btn btn-outline-light">Proxy Model Inheritance</a>
+      <hr style="width: 40%; border:2px solid black; color:black;">
+    </center><br>
+    {%if model%}
+      <h2>4 type of model inheritance</h2>
+      <span>01) Abstract base class model inheritance</span><br>
+      &nbsp;&nbsp; <span> - If some model having common field then seprate common fields in to base model, extend base model into our model<span><br>
+      <span>02) Multi table inheritance</span><br>
+      <span>03) Proxy model inheritance</span><br>
+      <span>04) Multiple inheritance</span><br>
+        &nbsp;&nbsp;<span> When we use multiple level inheritance, we need to rename id fields, because id field is generated automatically<br>
+        &nbsp;&nbsp; id field has same name in both class so because of same name field we got error, to solve this error we need to define<br>
+        &nbsp;&nbsp; id field with different name</span><br>
+        &nbsp;&nbsp;  <span>Like :- parent class bank , atm having default id field wehn we inherit those class into customer class<br>
+        &nbsp;&nbsp;  both parent class ids come and its occur of error</span>
+        <br><hr><br>
+     {%endif%}
+     {%if custom%}
+    <h2>model manager:-</h2>
+    <span>model manager use to create custom query for filter or manage data</span><br>
+    <span>before getting records, filter data on condition</span><br>
+    <span>create custom manager into models.py file then create methods into custom manager</span><br>
+    <span>create objects field into model class in that field call custom manager like : objects = customManager()</span>
+    <br><hr><br>
+    <h2>show data which come from custome manager</h2>
+    <span>sorted my name</span><br>
+    {%endif%}
+    {%if proxy%}
+    <h2>Proxy model inheritance</h2>
+    <span>create a new model who pointing to the old model, like multi level</span><br>
+    <span>like :- class data(models.Model), class info(data)</span><br>
+    <span>in child class just add two things :- class Meta, proxy = true</span>
+     <span>if we mak change in any table, it will be reflected in other table also</span><br><hr><br>
+    {%endif%}
+    {%if data%}
+    {%for a in data%}
+    <span>{{forloop.counter}})</span><br>
+    <span><b>Name</b> :- {{a.name}}</span><br>
+    <span><b>Address</b> :- {{a.address}}</span><br>
+    <span><b>Contact</b> :- {{a.contact}}</span><br><br>
+    {%endfor%}
+    {%else%}
+    <span>data not avaiable</span>
+    {%endif%}
+    {%endblock%}
+  </body>
+</html>

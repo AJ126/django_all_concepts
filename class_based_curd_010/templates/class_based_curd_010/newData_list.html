@@ -1,0 +1,50 @@
+{%extends 'base.html'%}
+{%load static%}
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {%block style%}
+    <link href="{%static 'get_data.css'%}" rel="stylesheet">
+    {%endblock%}
+  </head>
+  <body>
+    {%block body%}
+    <center>
+      <h1 class="text-dark fw-bold">Django Class Base Curd</h1>
+      <p class="text-dark">If want to display data in table format then its required to define template and content type name.<br>
+      if display data into list format then don't required to define template name and content type name, go with default.</p><hr>
+      <div>
+        <a href="{%url 'create_data'%}" class="btn btn-outline-info add">Add Data</a>
+      </div><br><br>
+      {%if newData_list%}
+      <table class="table .table-hover">
+        <thead>
+          <tr>
+            <th scope="col"></th>
+            <th scope="col">Name</th>
+            <th scope="col">Address</th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          {%for a in newData_list%}
+          <tr>
+            <th scope="row">{{ forloop.counter }}</th>
+            <td>{{a.name}}</td>
+            <td>{{a.address}}</td>
+            <td>
+              <a class="btn btn-outline-info btn1" href="{% url 'Update_data' a.id %}">Update</a>
+              <a class="btn btn-outline-danger btn1" href="{% url 'delete_data' a.id %}">Delete</a>
+            </td>
+          </tr>
+          {%endfor%}
+        </tbody>
+      </table>
+      {%else%}
+      <h2 class="text-dark">Data not available</h2>
+      {%endif%}
+    </center>
+    {%endblock%}
+  </body>
+</html>

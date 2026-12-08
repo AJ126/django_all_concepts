@@ -1,0 +1,16 @@
+.add{
+  float: left;
+  color:rgba(var(--bs-dark-rgb),var(--bs-text-opacity))!important;;
+}
+.table{
+  --bs-table-bg: transparent;
+  --bs-table-color:rgba(var(--bs-dark-rgb),var(--bs-text-opacity))!important;
+  font-weight: 700;
+}
+.addform{
+  float: right;
+  color: rgba(var(--bs-dark-rgb),var(--bs-text-opacity))!important;
+}
+.btn1{
+  color: rgba(var(--bs-dark-rgb),var(--bs-text-opacity))!important;
+}

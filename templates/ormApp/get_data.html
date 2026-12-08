@@ -1,0 +1,83 @@
+{%extends 'base.html'%}
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {%block style%}
+    {%endblock%}
+  </head>
+  <body>
+    {%block body%}
+    <center>
+    <h1 class="text-dark fw-bold">ORM (Object Relational Mapping)</h1><hr>
+    </center>
+    <h2 class ="text-dark">Get single record using get() method</h2>
+    <span> model_name.objects.get(id=1)</span><br>
+    <span class ="text-dark">{{data.get}}</span><br><hr><br>
+
+    <h2 class ="text-dark">Get All records using all() method</h2>
+    <span> model_name.objects.all()</span><br>
+    {%for a in data.all%}
+    <span class ="text-dark">name :- {{a.name}}</span>,
+    <span class ="text-dark">address:- {{a.address}}</span>,
+    <span class ="text-dark">contact :- {{a.contact}}</span><br><hr><br>
+    {%endfor%}
+
+    <h2 class ="text-dark">Filter records using filter() method</h2>
+    <span> model_name.objects.filter(name='shiva')</span><br>
+    {%for a in data.filter%}
+    <span class ="text-dark">{{a.name}}</span>,
+    <span class ="text-dark">address:- {{a.address}}</span>,
+    <span class ="text-dark">contact :- {{a.contact}}</span><br><hr><br>
+    {%endfor%}
+    <h2 class ="text-dark">Create record using create() method</h2>
+    <span> model_name.objects.create()</span><br><hr><br>
+
+    <h2 class ="text-dark">Create multiple records at a time using bulk_create() method</h2>
+    <span> model_name.objects.bulk_create([model_name(fields=values), model_name(fields=values)])</span><br><hr><br>
+
+    <h2 class ="text-dark">Delete single record get(), delete method method</h2>
+    <span> data = model_name.objects.get(id=1), data.delete()</span><br><hr><br>
+
+    <h2 class ="text-dark">Delete multiple records at a time using filter(), delete() method</h2>
+    <span> data = model_name.objects.filter(name_startwith='a'), data.delete()</span><br><hr><br>
+
+    <h2 class ="text-dark">Order records</h2>
+    <span>model_name.objects.all().order_by(name)</span><br><hr><br>
+
+    <h2 class ="text-dark">Filter data with 2 condition using or operator</h2>
+    <span> model_name.objects.filter(Q(name='shiva')|Q(address="kailash parvat"))</span><br>
+    <span> get those records whos name is 'shiva' or get those records whos address is 'kailash parvat'</span><br>
+    <span>First need to import Q :- from django.db.models import Q</span><br><hr><br>
+
+    <h2 class ="text-dark">Filter data with 2 condition using add operator</h2>
+    <span> model_name.objects.filter(Q(name='shiva') & Q(address="kailash parvat"))</span><br>
+    <span> get those records whos name is 'shiva' and address is 'kailash parvat'</span><br><hr><br>
+
+    <h2 class ="text-dark">Filter data with not operator</h2>
+    <span> 2 ways to use not operator 1) exclude(conditon) 2) filter(~Q(condition))</span><br>
+    <span> model_name.objects.filter(~Q(name='akash')), or  exclude(name='akash')</span><br>
+    <span> get those records whos name not akash</span><br><hr><br>
+
+    <h2 class ="text-dark">Get only some columns in queryset</h2>
+    <span> 3 ways to to get some columns data 1) values_list() 2) values() 3) only() </span><br>
+    <span> model_name.objects.all().values_list(name, address), get only these two columns data </span><br>
+    <span> model_name.objects.all().values(name, address), only specified columns will be selected </span><br>
+    <span> model_name.objects.all().only(name, address), addition to specified columns 'id' column will be selected </span><br><hr><br>
+
+    <h2 class ="text-dark">Some filters</h2>
+    <span> 01) Exact match records :- model_name.objects.get(id__exact=1)</span><br>
+    <span> 02) Case insensitive exact match :- model_name.objects.get(name__exact='aksh')</span><br>
+    <span> 03) Case sensitive containment test :- model_name.objects.get(contains='akash')</span><br>
+    <span> 04) In use in to filter data with list of datas, use list tuple, query :-<br>
+      &nbsp;&nbsp;&nbsp;&nbsp; model_name.objects.filter(id__in=[1,2,3]), model_name.objects.filter(name__in='aka') </span><br>
+    <span> 05) gt greater then :- model_name.objects.get(id__gt=3)</span><br>
+    <span> 06) gte greater then equal to :- model_name.objects.get(id__gte=3)</span><br>
+    <span> 07) lt less then :- model_name.objects.get(id__lt=3)</span><br>
+    <span> 08) lte less then equal to :- model_name.objects.get(id__lte=3)</span><br>
+    <span> 09) startwith (case sensitiove):- model_name.objects.get(name__startwith='shiva')</span><br>
+    <span> 10) istartwith (case insensitiove):- model_name.objects.get(name__istartwith='shiva')</span><br>
+    <span> 11) endwith (case sensitiove):- model_name.objects.get(name__endwith='s')</span><br>
+    {%endblock%}
+  </body>
+</html>

@@ -1,0 +1,20 @@
+{%extends 'base.html'%}
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {%block style%}
+    {%endblock%}
+  </head>
+  <body>
+    {%block body%}
+    <h1 class="mt-5">Session App</h1><hr>
+    <h3>Hello {{name}}</h3>
+    <form class="" action="/sessionapp/result">
+      <span>Enter Girl Friend Name :-</span>
+      <input class="form-control" type="text" name="gf" value=""><br>
+      <input class="btn btn-success" type="submit" name="" value="Submit Name">
+    </form>
+    {%endblock%}
+  </body>
+</html>

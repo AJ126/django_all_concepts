@@ -1,0 +1,25 @@
+{%extends 'base.html'%}
+{%load static%}
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {%block style%}
+    <link href="{%static 'login.css'%}" rel="stylesheet">
+    {%endblock%}
+  </head>
+  <body>
+    {%block body%}
+    <div class="aa">
+      <center>
+        <form class="form" method="post">
+          {%csrf_token%}
+          <input type="text" name="username" placeholder="please enter username.."><br><br>
+          <input type="password" name="password" placeholder="please enter password.."><br><br>
+          <input type="submit"value="login">
+        </form>
+      </center>
+    </div>
+    {%endblock%}
+  </body>
+</html>

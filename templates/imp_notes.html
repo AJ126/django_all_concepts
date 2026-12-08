@@ -1,0 +1,54 @@
+{%extends 'base.html'%}
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {%block style%}
+    {%endblock%}
+  </head>
+  <body>
+    {%block body%}
+    <h1 class="text-dark fw-bold">Django Imp Notes...</h1><hr>
+    <h2><b>Admin page</b></h2><hr>
+    <h2><b>register Model on Admin page</b></h2>
+    <p>For register model into admin page there are two ways<br>
+    01) admin.site.register(model_name,admin_class_name)<br>
+    02) using decorator @admin.register(model_name)</p>
+    <h2><b>Admin page data filters :-</b></h2>
+    <h3>01) list_filter</h3>
+    <span style="padding-left:28px;">filter records based on our provided fields, filter bar display on right hand side bar</span><br>
+    <span style="padding-left:28px;">list_filter = ('field_name','field_name','field_name')</span><br>
+    <h3>02) search_fields</h3>
+    <span style="padding-left:28px;">sarch bar will be apper on the table to side to search recods based on provided fields.</span><br>
+    <span style="padding-left:28px;">search_fields =('field_name','field_name')</span><br>
+    <h3>03) ordering</h3>
+    <span style="padding-left:28px;">ordering recods based on provided fields</span><br>
+    <span style="padding-left:28px;">ordering =['field_name','field_name']</span><br>
+    <h3>04) prepopulated_fields</h3>
+    <span style="padding-left:28px;">this filter used to replicate one field value into another field</span><br>
+    <span style="padding-left:28px;">prepopulated_fields ={'field_name':('field_name1',)}</span><br>
+    <h3>05) raw_id_fields</h3>
+    <span style="padding-left:28px;">this field allow you to search data from connected table</span><br>
+    <span style="padding-left:28px;">raw_id_fields =('user',)</span><br>
+    <h3>06) date_hierarchy</h3>
+    <span style="padding-left:28px;">below search box , nagigate bar based on field date</span><br>
+    <span style="padding-left:28px;">date_hierarchy ='field_name'</span><br><hr>
+    <h2><b>Model fields</b></h2><hr>
+    <h3><b>Dropdown fields</b></h3>
+    <span style="padding-left:28px;">info_choise =(('data','data'),('value','value'))</span><br>
+    <span style="padding-left:28px;">info = models.CharField(max_length=100, choises=info_choise, default='data')</span><br>
+    <h3>date time field</h3>
+    <span style="padding-left:28px;">date = models.DateTimeField(default=timezone.now)<span><br>
+    <span style="padding-left:28px;">for use timezone first we need to import it</span><br>
+    <span style="padding-left:28px;">from django.utils import timezone</span><hr>
+    <h2><b>pagination</b></h2><hr>
+    <span style="padding-left:28px;">django provie inbulit support for pagination , contain paginator module, Paginator class</span>
+    <span style="padding-left:28px;">from django.core.paginator  import Paginator, EmptyPage, PageNotAnInteger</span>
+    <span style="padding-left:28px;">from django.utils import timezone</span><hr>
+    <h2><b>get_absolute_url</b></h2><hr>
+    <span style="padding-left:28px;">create get_absolute_url method inside model class to create other views link</span>
+    <span style="padding-left:28px;">first create method with name get_absolute_url</span><hr>
+    
+    {%endblock%}
+  </body>
+</html>

@@ -1,0 +1,31 @@
+{%extends 'base.html'%}
+{%load static%}
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {%block style%}
+    {%endblock%}
+  </head>
+  <body>
+    {%block body%}
+    <center>
+      <h1 class="text-dark fw-bold">show in data with get_absulate_url method</h1><hr>
+      <form method="post">
+        <input type="email" name="reciver" class="form-control" value="" placeholder="Enter mail id"><br>
+        <input type="text" name="subject" class="form-control" value="" placeholder="Enter the subject of mail"><br>
+        <textarea name="message" rows="8" class="form-control" cols="80" placeholder="Enter your message"></textarea><br>
+        {%csrf_token%}
+        <input type="submit" class="btn btn-outline-light" name="Send Mail" value="Send Mail">
+      </form><br>
+      {% if messages %}
+        <ul class="messages">
+          {% for message in messages %}
+            <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </center>
+    {%endblock%}
+  </body>
+</html>

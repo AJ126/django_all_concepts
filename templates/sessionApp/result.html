@@ -1,0 +1,21 @@
+{%extends 'base.html'%}
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {%block style%}
+    {%endblock%}
+  </head>
+  <body>
+    {%block body%}
+    <h1 class="mt-5">Session App</h1><hr>
+    <h3>Hello {{name}} thank you for providing info</h3>
+    <span>Please cross check you data and confirm</span>
+    <ul>
+      <li><b>Name :-</b>{{name}}</li>
+      <li><b>Age :-</b>{{age}}</li>
+      <li><b>Gf Name :-</b>{{gf}}</li>
+    </ul>
+    {%endblock%}
+  </body>
+</html>

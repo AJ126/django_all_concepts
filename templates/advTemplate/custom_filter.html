@@ -1,0 +1,23 @@
+{%extends 'base.html'%}
+{%load my_filter%}
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {%block style%}
+    {%endblock%}
+  </head>
+  <body>
+    {%block body%}
+      <h1 class="mt-5">Custom Filter</h1><hr>
+      <p style="text-align:justify;">
+        for custom filter create folder with name templatetags inside the app folder. Create sprcial file inside templatetags
+        folder with name __init__.py so that django will conside this folder as a valid python package create a file inside
+        templatetags folder to define our own filters. inside the template first load the filter file.
+        load filter file after base file, then use filter with name.
+      </p><hr>
+      <span>first 8 charactor in upper case custom filter :-</span> {{s|f8upper}}<br>
+      <span>add new string with existing string :-</span> {{m|newadd}}
+    {%endblock%}
+  </body>
+</html>

@@ -1,0 +1,25 @@
+{%extends 'base.html'%}
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {%block style%}
+    {%endblock%}
+  </head>
+  <body>
+    {%block body%}
+    <h1>Model App</h1><hr style="border:1px solid white; font-weight:500;">
+      {%if data%}
+        {%for a in data%}<br>
+          <ul class="list-group-flush" style="color:#212529; font-weight: 700;">
+            <li class="list-group-item list-group-item-action"><b>name :- {{a.name}}</b></li>
+            <li class="list-group-item list-group-item-action"><b>address :- {{a.address}}</b></li>
+            <li class="list-group-item list-group-item-action"><b>contact :- {{a.number}}</b></li>
+          </ul><hr style="border:1px solid white; font-weight:500;">
+        {%endfor%}
+      {%else%}
+      <h1 class="mt-5">data is not available</h1>
+      {%endif%}
+    {%endblock%}
+  </body>
+</html>

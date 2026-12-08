@@ -1,0 +1,147 @@
+{%load static%}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Django All Concepts</title>
+    <link href="{%static 'bootstrap.css'%}" rel="stylesheet">
+    <link href="{%static 'base.css'%}" rel="stylesheet">
+    {%block style%}
+    {%endblock%}
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg fixed-top bg-body-tertiary navbar bg-secondary" data-bs-theme="dark">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">Django all</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="{%url 'home'%}">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" aria-current="page" href="{%url 'imp_notes'%}">Imp Notes</a>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Demo
+              </a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="{%url 'display'%}">Simple</a></li>
+                <li><a class="dropdown-item" href="{%url 'current_time'%}">Current date & time</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Template
+              </a>
+              <ul class="dropdown-menu">
+                <li class="dropdown-item"><b style="color:pink">Simple Template</b></li><hr>
+                <li><a class="dropdown-item" href="{%url 'template'%}">Simple template</a></li>
+                <li><a class="dropdown-item" href="{%url 'template_data'%}">Dynamic data</a></li>
+                <li><a class="dropdown-item" href="{%url 'static_temp'%}">Style template</a></li><br>
+                <li class="dropdown-item"><b style="color:pink">Advance Template App</b></li><hr>
+                <li><a class="dropdown-item" href="{%url 'temp_filter'%}">Template Filter</a></li>
+                <li><a class="dropdown-item" href="{%url 'custom_filter'%}">custom filter</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Model
+              </a>
+              <ul class="dropdown-menu">
+                <li class="dropdown-item"><b style="color:pink">Simple Model</b></li><hr>
+                <li><a class="dropdown-item" href="{%url 'getdata'%}">Get Model Data</a></li><br>
+                <li class="dropdown-item"><b style="color:pink">Advance Model</b></li><hr>
+                <li><a class="dropdown-item" href="{%url 'display_info'%}">Adv model Info</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Form
+              </a>
+              <ul class="dropdown-menu">
+                <li class="dropdown-item"><b style="color:pink">Simple Form</b><li><hr>
+                <li><a class="dropdown-item" href="{%url 'form'%}">Simple Form</a></li>
+                <li><a class="dropdown-item" href="{%url 'validate'%}">Form validation</a></li>
+                <li><a class="dropdown-item" href="{%url 'inbuilt_validate'%}">Form inbuilt validation</a></li>
+                <li><a class="dropdown-item" href="{%url 'custom_validation'%}">Form Custom Validation</a></li><br>
+                <li class="dropdown-item"><b style="color:pink">Model Form</b></li><hr>
+                <li><a class="dropdown-item" href="{%url 'model_form'%}">Model Form</a></li>
+                <li><a class="dropdown-item" href="{%url 'include_form'%}">Include Field Method</a></li>
+                <li><a class="dropdown-item" href="{%url 'exculde_form'%}">Form Exculde validation</a></li>
+                <li><a class="dropdown-item" href="{%url 'form_widgets'%}">Form Widgets</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Session
+              </a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="{%url 'count_view'%}">Page count view</a></li>
+                <li><a class="dropdown-item" href="{%url 'name_view'%}">Session form</a></li>
+                <li><a class="dropdown-item" href="{%url 'page_count'%}">Page count session with db</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Curd Operation
+              </a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="{%url 'get_data'%}">Function Based Curd</a></li>
+                <li><a class="dropdown-item" href="{%url 'display_data'%}">Class Based Curd</a></li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{%url 'orm_data'%}">ORM</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{%url 'display_middleware'%}">Middleware</a>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Advance Django
+              </a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="{%url 'upload_img_view'%}">Upload Image</a></li>
+                <li><a class="dropdown-item" href="{%url 'show'%}">Get url from models files</a></li>
+                <li><a class="dropdown-item" href="{%url 'pagination_view'%}">show pagination</a></li>
+                <li><a class="dropdown-item" href="{%url 'send_mail_view'%}">Send Mail</a></li>
+              </ul>
+            </li>
+          </ul>
+          <ul class="nav navbar-nav navbar-right">
+            {%if user.is_authenticated%}
+            <li class="nav-item">
+              <button type="button" class="btn btn-light" style="border-radius: 21px;">
+                {{user.first_name|slice:":1"}}
+              </button>
+            </li>
+            {%endif%}
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Auth App
+              </a>
+              <ul class="dropdown-menu">
+                <li><a class="nav-link" href="{%url 'login'%}">login</a></li>
+                <li><a class="nav-link" href="{%url 'register'%}">Register</a></li>
+                <li><a class="nav-link" href="{%url 'login_required'%}">login required</a></li>
+                {%if user.is_authenticated%}
+                <li><a class="nav-link" href="{%url 'logout'%}">logout</a></li>
+                {%endif%}
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav><br><br>
+    <div class="container mt-3" style="font-weight: 700;">
+      {%block body%}
+      {%endblock%}
+    </div>
+    <script src="{%static 'bootstrap.js'%}"></script>
+  </body>
+</html>

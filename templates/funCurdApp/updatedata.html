@@ -1,0 +1,40 @@
+{%extends 'base.html'%}
+{%load static%}
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {%block style%}
+    <link href="{%static 'addData.css'%}" rel="stylesheet">
+    {%endblock%}
+  </head>
+  <body>
+    {%block body%}
+    <div class="aa">
+      <h2>Update record</h2>
+      {%if data%}
+      <form method="post">
+        {%csrf_token%}
+        <label for="name" class="form-label">Enter Name</label>
+        <input type="text" name="name" class="form-control" value="{{data.name}}" placeholder="please enter name">
+        <label for="address" class="form-label">Enter Address</label>
+        <input type="text" name="address" class="form-control" value="{{data.address}}" placeholder="please enter address">
+        <label for="contact" class="form-label">Enter Contact</label>
+        <input type="tel" name="contact" class="form-control" value="{{data.contact}}" placeholder="please enter contact">
+        <ul class="messages">
+          {% for message in messages %}
+            <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+          {% endfor %}
+        </ul>
+        <center>
+          <input type="submit" value="Submit" class="btn btn-outline-success"style="color:white;">
+          <a class="btn btn-outline-dark" href="{%url 'get_data'%}" style="color:white;">Back</a>
+        </center>
+      </form>
+      {%else%}
+      <h2>data not getting</h2>
+      {%endif%}
+    </div>
+    {%endblock%}
+  </body>
+</html>

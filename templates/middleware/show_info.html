@@ -1,0 +1,36 @@
+{%extends 'base.html'%}
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {%block style%}
+    {%endblock%}
+  </head>
+  <body>
+    {%block body%}
+    <center>
+      <h1 class="text-dark fw-bold">Middleware</h1><hr>
+      </center>
+      <p>If we want to perform some action before request after request, then we use middleware<br>
+      we can create our own customize middleware, customize middleware is a python class and child class of object<br>
+    contain 3 mandatory methods and 3 optional methods <br>
+    <b> who to create middleware :-</b><br>
+    01) class middleware_name(objects):
+    02) add init method like :- def __init__(self, get_response)<br>
+    &nbsp;&nbsp;&nbsp;&nbsp; - get_response is reference to previous middleware response<br>
+    &nbsp;&nbsp;&nbsp;&nbsp; - this method called once when server is start<br>
+    03) def __call__(self, request):<br>
+       &nbsp;&nbsp;&nbsp;&nbsp; - this method will execute before  and after the view , before called the response, and after return the response<br>
+       &nbsp;&nbsp;&nbsp;&nbsp; - this method called for every request<br>
+    04) def process_view(self,request, view_func, view_args, view_kwargs):<br>
+    &nbsp;&nbsp;&nbsp;&nbsp; - logic will be executed before a call to view<br>
+    05) def process_exception(self, request, exception):<br>
+    &nbsp;&nbsp;&nbsp;&nbsp; - logic will be executed if an error occurs<br>
+    06) def process_templete_response(self, request, response):<br>
+    &nbsp;&nbsp;&nbsp;&nbsp; - logic is executed after view is called <br></p><hr>
+    <p><b>create middleware :- </b><br>
+    01) create middleware a python file insite the app folter<br>
+    02) add that file path into settings middleware  section with fle name</p>
+    {%endblock%}
+  </body>
+</html>

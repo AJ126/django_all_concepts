@@ -1,0 +1,18 @@
+{%extends 'base.html'%}
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {%block style%}
+    {%endblock%}
+  </head>
+  <body>
+    {%block body%}
+      <h1 class="mt-5">Template Filter</h1><hr>
+      <span>Show the value in lower case :-</span> {{s|lower}}<br>
+      <span>Add some new  text to the value which is come from view :-</span> {{s|add:", om namaha shivay"}}<br>
+      <span>Use title filter on value :-</span> {{s|title}}<br>
+      <span>Date format :-</span> {{t|date:'y-m-d'}} <span> and </spam>{{t|date:'d-m-y'}}<br>
+    {%endblock%}
+  </body>
+</html>
